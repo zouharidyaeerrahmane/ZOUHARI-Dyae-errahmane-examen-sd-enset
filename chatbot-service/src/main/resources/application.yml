@@ -1,0 +1,51 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: chatbot-service
+  config:
+    import: optional:configserver:http://localhost:8888
+  ai:
+    mcp:
+      client:
+        enabled: true
+        name: banking-chatbot
+        version: 1.0.0
+        type: SYNC
+        sse:
+          connections:
+            beneficiary:
+              url: ${BENEFICIARY_MCP_URL:http://localhost:8081}
+              sse-endpoint: /sse
+            transfer:
+              url: ${TRANSFER_MCP_URL:http://localhost:8082}
+              sse-endpoint: /sse
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${server.port}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    ma.enset.banking: INFO
+    org.springframework.ai.mcp: INFO
