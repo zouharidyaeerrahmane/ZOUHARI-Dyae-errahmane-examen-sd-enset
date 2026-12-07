@@ -1,0 +1,21 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:h2:mem:beneficiarydb;DB_CLOSE_DELAY=-1}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+  ai:
+    mcp:
+      server:
+        name: beneficiary-mcp-server
+        version: 1.0.0
+
+axon:
+  axonserver:
+    enabled: ${AXON_SERVER_ENABLED:true}
+    servers: ${AXON_SERVER:localhost:8124}

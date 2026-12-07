@@ -1,0 +1,19 @@
+server:
+  port: 8083
+
+spring:
+  ai:
+    mcp:
+      client:
+        enabled: true
+        name: banking-chatbot
+        version: 1.0.0
+        type: SYNC
+        sse:
+          connections:
+            beneficiary:
+              url: ${BENEFICIARY_MCP_URL:http://localhost:8081}
+              sse-endpoint: /sse
+            transfer:
+              url: ${TRANSFER_MCP_URL:http://localhost:8082}
+              sse-endpoint: /sse
