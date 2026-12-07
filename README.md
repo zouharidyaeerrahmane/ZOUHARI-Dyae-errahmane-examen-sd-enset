@@ -1,7 +1,5 @@
 # ZOUHARI-DYAE-ERRAHMANE-EXAMEN-SD-ENSET
 
-**Examen — Systèmes Distribués Agentiques (ENSET Mohammedia)**
-Filières : GLSID / II-BDCC / SDIA — Pr. Mohammed YOUSSFI
 
 POC d'une application bancaire web permettant à un client de gérer ses **bénéficiaires** et ses
 **virements**, basée sur une architecture de **micro-services** mettant en œuvre **CQRS** et
@@ -42,18 +40,6 @@ flowchart LR
     EUR[discovery-service :8761] -.-> GW
     CFG[config-service :8888] -.-> BEN
 ```
-
-| Composant | Technologie |
-|---|---|
-| Backend | Java 17, Spring Boot 3.4, Spring Cloud 2024.0 |
-| CQRS / Event Sourcing | Axon Framework 4.10, Axon Server |
-| Base de données | H2 (dev/test) / PostgreSQL (prod) |
-| Découverte | Eureka Server |
-| Configuration | Spring Cloud Config (profil `native`) |
-| Passerelle | Spring Cloud Gateway (réactif) |
-| Assistant | Spring AI 1.0 + MCP (client & serveur) |
-| Frontend | React 18 + Vite |
-| DevOps | Docker, Docker Compose, GitHub Actions, Jenkins, Kubernetes |
 
 ## Modules Maven
 
@@ -242,16 +228,9 @@ docker compose --profile secure up -d keycloak
 SPRING_PROFILES_ACTIVE=secure java -jar gateway-service/target/gateway-service-1.0.0.jar
 ```
 
-Voir le rapport pour la matrice menaces / contre-mesures.
 
-## Rapport
-
-- Source LaTeX : [`docs/rapport/rapport.tex`](docs/rapport/rapport.tex)
-- PDF : [`docs/rapport/rapport.pdf`](docs/rapport/rapport.pdf)
-- Diagrammes Mermaid : [`docs/diagrams/`](docs/diagrams/)
-- Sujet et page de garde : [`docs/sujet/`](docs/sujet/)
 
 ## Auteur
 
 **ZOUHARI Dyae Errahmane** — Examen final Systèmes Distribués Agentiques — ENSET 2025/2026.
-Encadré par **Pr. Mohammed YOUSSFI**.
+
