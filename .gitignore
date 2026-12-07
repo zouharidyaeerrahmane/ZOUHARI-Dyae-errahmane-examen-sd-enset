@@ -1,0 +1,55 @@
+# --- Java / Maven ---
+target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/timing.properties
+dependency-reduced-pom.xml
+
+# --- IDE ---
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+nbproject/
+
+# --- Node / React ---
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.log
+npm-debug.log*
+
+# --- Environnement / secrets ---
+.env
+.env.local
+*.pem
+*.key
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Rapport LaTeX (artefacts de compilation) ---
+docs/rapport/*.aux
+docs/rapport/*.log
+docs/rapport/*.out
+docs/rapport/*.toc
+docs/rapport/*.fls
+docs/rapport/*.fdb_latexmk
+docs/rapport/*.synctex.gz
+docs/rapport/*.xdv
+
+# --- Divers ---
+*.h2.db
+*.trace.db
+axon-server-data/
+
+# --- Diagrammes : SVG intermediaires (les sources .mmd et PNG sont versionnes) ---
+docs/diagrams/*.svg
+

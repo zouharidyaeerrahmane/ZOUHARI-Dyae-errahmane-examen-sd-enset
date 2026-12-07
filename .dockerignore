@@ -1,0 +1,11 @@
+.git
+.gitignore
+.github
+docs
+frontend
+**/target
+**/node_modules
+*.iml
+.idea
+README.md
+docker-compose.yml
