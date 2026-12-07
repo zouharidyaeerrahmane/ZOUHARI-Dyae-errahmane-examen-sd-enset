@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: banking
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: banking-config
+  namespace: banking
+data:
+  EUREKA_URL: http://discovery-service:8761/eureka/
+  AXON_SERVER: axonserver:8124
+  CONFIG_SERVER_URL: http://config-service:8888
+  BENEFICIARY_MCP_URL: http://beneficiary-service:8081
+  TRANSFER_MCP_URL: http://transfer-service:8082
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: banking-secrets
+  namespace: banking
+type: Opaque
+stringData:
+  POSTGRES_USER: banking
+  POSTGRES_PASSWORD: change-me-in-production
+  AXON_TOKEN: change-me-in-production
